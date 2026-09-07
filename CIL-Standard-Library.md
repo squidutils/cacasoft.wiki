@@ -1,8 +1,8 @@
-# Standard Library
+# CIL Standard Library
 
 This page documents the built-in kernel interrupts provided by the CIL runtime. Invoke them with the `KEI` instruction (opcode `0x2B`).
 
-See [[Specification#67-interrupts]] for the `KEI` instruction encoding.
+See [CIL-Specification §6.7](CIL-Specification#67-interrupts) for the `KEI` instruction encoding.
 
 ---
 
@@ -78,8 +78,7 @@ KEI 0x01
 ```
 
 Before `0x06` existed, a caller needing full-range signed output had to write
-its own conversion by hand — see how the
-[cacalang](https://github.com/Arawn-Davies/cacalang) CacaVM backend's
+its own conversion by hand — see how [cacalang](Cacalang)'s CacaVM backend's
 `__print_int` still does, predating this mode. New code should use `0x06`
 instead.
 

@@ -7,7 +7,7 @@ Good for Nothing language as published, or from the repository this was forked
 from, which had already added `read_string`. Where the original definition was
 ambiguous — it did not say how large a number could be, or whether one could be
 negative — the ambiguity is resolved here in favour of what its own samples
-imply. See [`history.md`](history.md).
+imply. See [`Cacalang-History.md`](Cacalang-History).
 
 ## Grammar
 

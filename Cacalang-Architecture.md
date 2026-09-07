@@ -3,18 +3,14 @@
 Five stages, each in its own folder, each producing something the next one
 reads. Nothing reaches back.
 
-```
-source text
-   │  Syntax/Lexer.cs
-   ▼  tokens, each with a position
-   │  Syntax/Parser.cs
-   ▼  a syntax tree
-   │  Binding/TypeChecker.cs
-   ▼  the same tree, with a type on every expression and a symbol on every name
-   ├──────────────┬───────────────────────┐
-   │ Runtime/     │ Emit/IlEmitter.cs     │ (LanguageServer reads the tree too)
-   │ Interpreter  │ a .NET assembly       │
-   ▼ runs it      ▼ + symbols + launcher  ▼ answers an editor's questions
+```mermaid
+flowchart TD
+    src["source text"] -->|Syntax/Lexer.cs| tok["tokens, each with a position"]
+    tok -->|Syntax/Parser.cs| ast["a syntax tree"]
+    ast -->|Binding/TypeChecker.cs| typed["the same tree, with a type on every\nexpression and a symbol on every name"]
+    typed -->|Runtime/Interpreter| run["runs it"]
+    typed -->|Emit/IlEmitter.cs| il["a .NET assembly\n+ symbols + launcher"]
+    typed -->|LanguageServer| lsp["answers an editor's questions"]
 ```
 
 ## Diagnostics, not exceptions
@@ -24,7 +20,7 @@ a run can report several errors, and why the language server can show errors for
 a file that is half-typed and does not parse.
 
 Each diagnostic has a position and a stable code; see
-[`diagnostics.md`](diagnostics.md).
+[`Cacalang-Diagnostics.md`](Cacalang-Diagnostics).
 
 ## Lexer
 
@@ -115,16 +111,16 @@ thresholds.
 `CRuntime.cs` holds two implementations of the same `caca_*` contract: a
 hosted one built on libc, and a freestanding one that is not — a PS/2
 keyboard driver, a VGA text buffer, a serial port, and a bump allocator,
-built without an operating system beneath any of it. [`boot/`](../boot/README.md)
+built without an operating system beneath any of it. [`boot/`](Cacalang-Boot)
 turns a `--target c-freestanding` file into a GRUB-bootable ISO and boots it
 in QEMU, headless or in a window. Floats and extern functions are not part of
-that runtime yet; see `boot/README.md`.
+that runtime yet; see [Cacalang-Boot](Cacalang-Boot).
 
 ## The CacaVM backend
 
 `src/Caca.CilBackend/CilEmitter.cs` renders the same type-checked tree as CIL
-assembly source, the language of [CacaVM](https://github.com/Arawn-Davies/CacaVM) —
-a small register-based virtual machine, a separate project: `caca build
+assembly source, the language of [CacaVM](CacaVM) —
+a small register-based virtual machine, a sibling project: `caca build
 --target cacavm`. It is the only backend that does not live inside
 `Caca.Compiler` — it is its own project, depending on the compiler's public
 AST and binding types without the compiler depending on it back. Only
@@ -141,7 +137,7 @@ using an offset the emitter tracks at compile time as it walks the tree
 operand-stack depth — and every 32-bit value crossing memory or the stack is
 packed and unpacked four bytes by hand. Reserving and releasing that
 stack space is the one exception: `PSHN`/`POPN` (added to CacaVM's ISA
-specifically for this backend — see CacaVM's `Spec-Instructions.md` §6.5)
+specifically for this backend — see CacaVM's `CIL-Specification.md` §6.5)
 zero-fill or discard an arbitrary byte count in a single instruction, so a
 function's locals are reserved and released without one `PSH 0`/`POP` per
 byte — the emitter used to do exactly that, and for a function with a

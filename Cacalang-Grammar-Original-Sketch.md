@@ -2,8 +2,8 @@
 
 An informal sketch of the grammar, carried over verbatim from the repository
 this project was forked from. It describes the language as it was then, not as
-it is now: see [`grammar.md`](grammar.md) for the current specification and
-[`history.md`](history.md) for what changed.
+it is now: see [`Cacalang-Grammar.md`](Cacalang-Grammar) for the current specification and
+[`Cacalang-History.md`](Cacalang-History) for what changed.
 
 It already differs from the language as published, which had no `read_string`.
 

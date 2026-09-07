@@ -73,7 +73,7 @@ The loop counting one step short was a `TODO` the original left in its parser.
 Every problem was `throw new Exception("...")` with no position, surfacing to
 whoever ran the compiler as a .NET stack trace. Errors are now diagnostics with
 a file, a line, a column and a stable code, collected rather than thrown, so one
-run reports everything it can find. See [`diagnostics.md`](diagnostics.md).
+run reports everything it can find. See [`Cacalang-Diagnostics.md`](Cacalang-Diagnostics).
 
 ## Two designs that had to go
 
@@ -97,7 +97,7 @@ in it.
 Since then: `bool`, `float`, comparison and logical operators, `if`/`else`,
 `while`, `break`, `continue`, functions with recursion, type annotations,
 parentheses, unary operators, comments, string escapes and string
-concatenation. [`language.md`](language.md) covers all of it.
+concatenation. [`Cacalang-Language.md`](Cacalang-Language) covers all of it.
 
 And around it: an interpreter alongside the IL emitter, a language server, a
 VS Code extension, a REPL, debugging symbols, and a native launcher so a

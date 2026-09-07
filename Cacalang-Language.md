@@ -1,7 +1,7 @@
 # The cacalang language
 
 A tour of everything in the language. The formal grammar is in
-[`grammar.md`](grammar.md); this is the readable version.
+[`Cacalang-Grammar.md`](Cacalang-Grammar); this is the readable version.
 
 Programs are statements separated by `;`. The last one may leave it off.
 
@@ -221,11 +221,11 @@ extern instance method as the receiver is a runtime error.
 Targets resolve against the core library and the .NET runtime's own
 assemblies — which covers `System.Math`, `System.String`,
 `System.Environment`, `System.IO.Directory` and the rest of the BCL — and
-against any assembly passed to the CLI with [`--ref`](cli.md), which is how a
+against any assembly passed to the CLI with [`--ref`](Cacalang-CLI), which is how a
 program calls your own C# code. `from` is recognized only in this position
 rather than reserved, so a variable named `from` still works.
-[`samples/shell.caca`](../samples/shell.caca) is a small command shell built
-this way, and [`samples/interop`](../samples/interop) binds to a C# library.
+[`samples/shell.caca`](../cacalang/samples/shell.caca) is a small command shell built
+this way, and [`samples/interop`](../cacalang/samples/interop) binds to a C# library.
 
 ## Input and output
 
@@ -257,4 +257,4 @@ Input that is not a number is a runtime error rather than a crash.
 
 No arrays, no globals, no block scoping, no modules, no user-defined types, no
 exceptions, and one numeric type of each kind. Arrays and `foreach` are next; see
-the [README](../README.md).
+the [README](../cacalang/README.md).

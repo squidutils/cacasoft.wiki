@@ -13,16 +13,21 @@ speaks it can offer the same features.
 
 ## Visual Studio Code
 
-[`editors/vscode`](../editors/vscode) is an extension that uses the server —
-and CIL's, CacaVM's assembly language, if a CacaVM checkout is also
-available: one extension, two languages, each started independently. Its
-[README](../editors/vscode/README.md) has the install steps; in short:
+[`editors/vscode`](../cacalang/editors/vscode) is an extension that uses the server —
+and CIL's, CacaVM's assembly language: one extension, two languages, each
+started independently. See [Cacalang-VSCode-Extension](Cacalang-VSCode-Extension)
+for the full install steps; in short:
 
 ```sh
 dotnet publish src/Caca.LanguageServer -c Release -o artifacts/langserver
+cp ../licenses/cacalang-vscode-LICENSE editors/vscode/LICENSE
 cd editors/vscode && npm install && npx @vscode/vsce package
 code --install-extension cacalang-0.3.0.vsix
 ```
+
+`vsce package` only bundles a `LICENSE` file it finds inside `editors/vscode`
+itself, so the canonical copy in [`/licenses`](../licenses) has to be copied
+in first — it is not tracked at that path in the repository.
 
 The repository's `.vscode` folder is set up to match: settings pointing at that
 server, tasks that run, check and build the current file into the Problems
@@ -52,6 +57,6 @@ It answers questions about names from the symbols the type checker records while
 it works: what a name refers to, what type it has, and where it was declared.
 
 The protocol framing is written out in
-[`Protocol/JsonRpc.cs`](../src/Caca.LanguageServer/Protocol/JsonRpc.cs) rather
+[`Protocol/JsonRpc.cs`](../cacalang/src/Caca.LanguageServer/Protocol/JsonRpc.cs) rather
 than taken from a package, because it is only a few dozen lines and this project
 is meant to be read.

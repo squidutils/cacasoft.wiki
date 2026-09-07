@@ -41,7 +41,7 @@ broken.caca(3,7): error CACA0008: 'y' is not declared; use 'var y = ...' before 
 ```
 
 Exits 1 if there are errors, 2 if a program fails while running, and 64 if the
-command line itself was wrong. See [`diagnostics.md`](diagnostics.md).
+command line itself was wrong. See [`Cacalang-Diagnostics.md`](Cacalang-Diagnostics).
 
 ## build
 
@@ -88,13 +88,13 @@ for each one.
 `--target c-freestanding` writes the same program against a runtime with no
 libc underneath it instead — one that prints to a VGA text buffer and a
 serial port and reads a keyboard through the PS/2 controller — which
-[`boot/`](../boot/README.md) turns into a GRUB-bootable ISO and boots in
+[`boot/`](Cacalang-Boot) turns into a GRUB-bootable ISO and boots in
 QEMU, with no operating system involved at any point.
 
 ## Compiling to CacaVM
 
 `--target cacavm` writes the program as CIL assembly source — the language of
-[CacaVM](https://github.com/Arawn-Davies/CacaVM), a small register-based
+[CacaVM](CacaVM), a small register-based
 virtual machine — instead of an assembly:
 
 ```sh
@@ -124,7 +124,7 @@ same parity standard as the other backends.
 
 ## Referencing a C# assembly
 
-`--ref` names a .NET assembly that [`extern func`](language.md#calling-net)
+`--ref` names a .NET assembly that [`extern func`](Cacalang-Language#calling-net)
 targets may bind to, on `run`, `check` and `build` alike:
 
 ```sh
@@ -165,7 +165,7 @@ Any .NET debugger will attach. In VS Code, with the C# extension installed:
 }
 ```
 
-The repository ships one of these already; see [`editor.md`](editor.md).
+The repository ships one of these already; see [`Cacalang-Editor.md`](Cacalang-Editor).
 `--no-debug` skips the symbols.
 
 ## repl
